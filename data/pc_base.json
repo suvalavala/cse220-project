@@ -1,0 +1,11 @@
+{
+  "instructions": 10,
+  "misses": 1,
+  "stall_cycles": 170,
+  "suspect_events": 9,
+  "invalidations": 9,
+  "hits": 9,
+  "suspect_lines": 1,
+  "ipki": 900.0,
+  "ipc_proxy": 0.058823529411764705
+}

@@ -1,0 +1,9 @@
+{
+  "instructions": 9,
+  "misses": 3,
+  "stall_cycles": 156,
+  "hits": 6,
+  "invalidations": 0,
+  "ipki": 0.0,
+  "ipc_proxy": 0.057692307692307696
+}

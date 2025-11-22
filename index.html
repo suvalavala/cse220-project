@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>False-Sharing Detector Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>False-Sharing Detector + Fix-Up</h1>
+    <p>Small trace-driven simulator results: compare baseline vs. fix-up (padding/sub-blocking) on false-sharing workloads.</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <label>
+        Workload
+        <select id="workload"></select>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="showFix" checked />
+        <span>Show fix-up</span>
+      </label>
+    </section>
+
+    <section class="charts">
+      <div class="chart">
+        <h3>Invalidations per K Instructions (IPKI)</h3>
+        <canvas id="ipkiChart" width="480" height="300"></canvas>
+      </div>
+      <div class="chart">
+        <h3>IPC Proxy</h3>
+        <canvas id="ipcChart" width="480" height="300"></canvas>
+      </div>
+    </section>
+
+    <section class="stats">
+      <h3>Stats</h3>
+      <table id="statsTable">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Baseline</th>
+            <th>Fix-Up</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="notes">
+      <h3>How to read</h3>
+      <ul>
+        <li>Baseline = detector on, no fix-up (normal coherence).</li>
+        <li>Fix-Up = suppress invalidations for suspect lines touching different words (models padding/sub-blocking upper bound).</li>
+        <li>IPKI drops and IPC proxy rises on false-sharing traces; padded controls should show near-zero IPKI for both.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
